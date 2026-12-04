@@ -149,19 +149,20 @@ function Ess.Player.setFuelCapacity(n)
     return (ok and good) and true or false
 end
 
--- arg looking for Ess.Player.character(i) where i=0 for host or i=1 for client
--- felt like putting an arg for the function, idk maybe it'll help for MP/co-op in the future
-function Ess.Player.fillFuel(uChar)
+-- gets currentFuel and capacity, then adds the difference
+function Ess.Player.fillFuel()
     local nCurrentFuel, nFuelCapacity = Ess.Player.fuel()
-    local nDiff = (nFuelCapacity - nCurrentFuel)
-    Ess.Player.giveFuel(nCurrentFuel + nDiff)
+    if not (nCurrentFuel and nFuelCapacity) then return false end 
+    return Ess.Player.giveFuel(nFuelCapacity - nCurrentFuel)
 end
 
-function Ess.Player.resetFuel(uChar)
+-- gets currentFuel and adds a negative currentFuel, which is to zero it out
+function Ess.Player.resetFuel()
     -- Ess.Player.fuel() gets both current and capacity in this specific format
     -- cannot choose whether to get only current or capacity, both are required
     local nCurrentFuel, nFuelCapacity = Ess.Player.fuel()
-    Ess.Player.giveFuel(nCurrentFuel - nCurrentFuel)
+    if not nCurrentFuel then return false end 
+    return Ess.Player.giveFuel(-nCurrentFuel)
 end
 
 function Ess.Player.setInfiniteFuel(uChar, isEnabled)
